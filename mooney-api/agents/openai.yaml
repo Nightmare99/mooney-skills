@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mooney API"
+  short_description: "Import statements and manage your Mooney ledger"
+  default_prompt: "Use $mooney-api to import these statements and queue transactions that need review."
