@@ -1,6 +1,6 @@
 # Mooney REST API
 
-The [live Swagger UI](https://mooney.mnqbox.duckdns.org/api/docs) and [OpenAPI schema](https://mooney.mnqbox.duckdns.org/api/openapi.json) describe the deployed contract. For another deployment, read its `/api/openapi.json`.
+Open `/api/docs` or `/api/openapi.json` on the user's Mooney workspace for its deployed API contract.
 
 ## Connection and reads
 
@@ -12,7 +12,7 @@ In these shell examples, `MOONEY_API_KEY` is already available through the user'
 
 ```sh
 : "${MOONEY_API_KEY:?Set MOONEY_API_KEY in your agent environment}"
-origin="${MOONEY_BASE_URL:-https://mooney.mnqbox.duckdns.org}"
+origin="${MOONEY_BASE_URL:?Set MOONEY_BASE_URL to your Mooney workspace origin}"
 
 curl --fail-with-body --silent --show-error "$origin/api/config"
 

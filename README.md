@@ -14,7 +14,7 @@ In Windows PowerShell, substitute `npx.cmd` for `npx`. Add `--global` to install
 
 ## Import a statement
 
-1. In Mooney, create a **Read and write** API key and supply it to your agent as `MOONEY_API_KEY` through its environment or secret store. If you run your own Mooney instance, set `MOONEY_BASE_URL` to its origin.
+1. In Mooney, create a **Read and write** API key and supply it to your agent as `MOONEY_API_KEY` through its environment or secret store. Set `MOONEY_BASE_URL` to the workspace URL where you created the key. The **Use with an agent** panel shows that URL.
 2. Attach your bank or credit-card statement PDFs and ask your agent to use the `mooney-api` skill to import them.
 3. Open **Transactions** to see the committed items and **Needs review** to resolve uncertain entries.
 
