@@ -23,7 +23,7 @@ PY
 
 - A bank debit or credit-card purchase is an `expense` when it represents spending. Fees and interest charged are expenses too. A reversal of a purchase is a `refund`. Salary, interest earned, and other earnings are `income`. An incoming credit whose purpose is unclear needs review. Read the statement's debit and credit legend, since sign conventions vary.
 - Reconcile transfers between the user's own accounts and credit-card repayments across statements. Skip confirmed movements of the user's own money so card purchases count once and repayments add neither expense nor income. When a row might be a purchase, refund, or transfer and source evidence is inconclusive, queue it with the reason.
-- Use the merchant or source as a concise description. Match the category to the evidence, and use `Other` or `Other income` only when the transaction kind is clear and the catch-all category is appropriate. For review rows, retain enough context for the UI user to decide, such as the page number and a sanitized description. Use the payment method only when known.
+- Use the merchant or source as a concise description. Match the category to the evidence. Check the owner's saved categories for suitable names, and use `Other` or `Other income` only when the transaction kind is clear and the catch-all category is appropriate. For review rows, retain enough context for the UI user to decide, such as the page number and a sanitized description. Use the payment method only when known.
 
 ## Check for overlap and retries
 

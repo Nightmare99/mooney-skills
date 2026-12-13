@@ -27,6 +27,7 @@ curl --fail-with-body --silent --show-error -H "X-API-Key: $MOONEY_API_KEY" \
 | `GET /api/accounts` | Returns all accounts as `{id, name, type}`. |
 | `POST /api/accounts` | Creates an account from `{name, type}`. Type is `bank` or `credit_card`. Name is 1–120 characters and unique within the workspace, ignoring case and surrounding whitespace. On a conflict or uncertain response, list accounts again and verify identity before proceeding. |
 | `PATCH /api/accounts/{account_id}` | Renames an account from `{name}` when the user requests it. |
+| `GET /api/categories` | Lists the workspace owner's saved custom categories as `{name, type}`. `spending` covers expenses and refunds. `income` covers income. |
 | `GET /api/expenses` | Lists one status at a time. Defaults to `committed`. Set `status=needs_review` to read the review queue, including `raw`, `issues`, and `version`. |
 | `GET /api/overview` | Reports committed spending, refunds, and income. Supports `period=month\|quarter\|year\|all`, `offset`, and `account_id`. For calendar periods, set `compare_to` to the first day of the comparison period or `none`. |
 
@@ -40,6 +41,8 @@ Use strings for decimal amounts to preserve precision. Committed amounts must be
 | --- | --- |
 | `expense` or `refund` | `Housing`, `Food & drink`, `Transport`, `Shopping`, `Bills & utilities`, `Health`, `Travel`, `Entertainment`, `Other` |
 | `income` | `Salary`, `Interest`, `Other income` |
+
+Use built-in categories or reuse a saved name of the matching type from `GET /api/categories`. When the user requests a new category, set `category` to `Other` for an expense or refund or `Other income` for income, and set `custom_category` to the desired name on a single transaction or review commit. Mooney saves the name with the transaction and reuses case-insensitive matches. Names are limited to 48 characters and scoped to the owner. Bulk import accepts existing names in `category` and queues unknown names for review.
 
 ### Single known transaction
 
