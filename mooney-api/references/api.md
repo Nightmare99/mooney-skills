@@ -6,6 +6,8 @@ The [live Swagger UI](https://mooney.mnqbox.duckdns.org/api/docs) and [OpenAPI s
 
 Send `X-API-Key` on authenticated requests. The key belongs to one user's workspace. A **Read only** key supports reads. A **Read and write** key supports account changes and transaction writes. The user creates and revokes keys from the Mooney UI with their Keycloak session.
 
+Keys expire after 30 days by default. A key created with **Never expires** stays valid until revoked. Keep either kind in the agent's environment or secret store.
+
 In these shell examples, `MOONEY_API_KEY` is already available through the user's secret configuration. Keep shell tracing and verbose HTTP logging off. Use the workspace origin without a trailing slash or `/api` suffix. Send authenticated requests directly to the intended workspace origin.
 
 ```sh
